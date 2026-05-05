@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Light Mirror</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="side-rail">
+        <div class="brand-block">
+          <div class="brand-mark"></div>
+          <div>
+            <p class="eyebrow">Light Mirror</p>
+            <h1>温柔照见真实的你</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Light Mirror Navigation">
+          <a href="#dashboard" class="nav-item active">首页</a>
+          <a href="#insights" class="nav-item">镜像洞察</a>
+          <a href="#archive" class="nav-item">聊天档案</a>
+          <a href="#reflection" class="nav-item">反思空间</a>
+          <a href="#growth" class="nav-item">成长轨迹</a>
+          <a href="#settings" class="nav-item">设置</a>
+        </nav>
+
+        <section class="rail-card rail-card--soft">
+          <p class="rail-card__label">今日 prompt</p>
+          <p id="todayPrompt" class="rail-card__body">镜子会根据最近的记录，为你准备一个更贴近当下的问题。</p>
+        </section>
+
+        <section class="rail-card">
+          <div class="section-head">
+            <h2>自我画像</h2>
+            <span id="favoriteCount" class="count-pill">0 组</span>
+          </div>
+          <div id="favoriteCompanies" class="favorite-insights"></div>
+        </section>
+      </aside>
+
+      <div class="main-column">
+        <section id="dashboard" class="panel hero-panel">
+          <div class="hero-copy">
+            <p class="eyebrow">Dashboard</p>
+            <h2 id="greetingText">今天的光，照见了什么？</h2>
+            <p id="welcomeSubtitle" class="subtitle">
+              把最近的聊天、想法与情绪导入进来，Light Mirror 会用更温柔、清晰的方式帮你看见自己的模式。
+            </p>
+
+            <div class="hero-actions">
+              <button id="importCurrentBtn" class="primary">导入今天聊天</button>
+              <button id="importCurrentPageListBtn" class="ghost">批量导入记录</button>
+              <button id="focusQuestionBtn" class="ghost">问镜子一个问题</button>
+            </div>
+          </div>
+
+          <div class="mirror-card">
+            <div class="mirror-orb">
+              <div class="mirror-orb__ring"></div>
+              <div class="mirror-orb__ring mirror-orb__ring--inner"></div>
+            </div>
+            <div class="mirror-card__content">
+              <p class="mirror-card__label">今日一句镜像</p>
+              <p id="mirrorCardQuote" class="mirror-card__quote">你最近持续把注意力带回内在，这本身就是一种发光。</p>
+              <p id="mirrorCardMeta" class="mirror-card__meta">基于近 7 天的记录自动生成</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel metric-card">
+            <div class="section-head">
+              <h3>今日情绪光谱</h3>
+              <span class="section-meta">最近 7 天</span>
+            </div>
+            <div id="moodSpectrum" class="mood-spectrum"></div>
+          </article>
+
+          <article class="panel metric-card">
+            <div class="section-head">
+              <h3>最近模式洞察</h3>
+              <span class="section-meta">AI Self-Mirror</span>
+            </div>
+            <div id="patternList" class="insight-list"></div>
+          </article>
+
+          <article class="panel metric-card metric-card--stack">
+            <div class="mini-stat">
+              <span class="mini-stat__label">连续照见</span>
+              <strong id="streakValue">0 天</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__label">清晰度变化</span>
+              <strong id="clarityValue">+0%</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat__label">累计记录</span>
+              <strong id="archiveValue">0 条</strong>
+            </div>
+          </article>
+        </section>
+
+        <section id="insights" class="content-grid">
+          <article class="panel portrait-panel">
+            <div class="section-head">
+              <h3>我的数字镜像</h3>
+              <span class="section-meta">过去 90 天</span>
+            </div>
+
+            <div class="portrait-glow">
+              <div class="portrait-core"></div>
+            </div>
+
+            <div id="selfProfile" class="tag-cloud"></div>
+
+            <div class="soft-note">
+              <p class="soft-note__label">镜子观察到</p>
+              <p id="gentleReminder" class="soft-note__body">当你愿意反复梳理感受，成长就已经开始发生。</p>
+            </div>
+          </article>
+
+          <div class="insights-column">
+            <article class="panel timeline-panel">
+              <div class="section-head">
+                <h3>模式识别</h3>
+                <button id="generateInsightBtn" class="ghost small">生成新洞察</button>
+              </div>
+              <div id="insightTimeline" class="insight-timeline"></div>
+            </article>
+
+            <article class="panel story-panel">
+              <div class="section-head">
+                <h3>生命故事线</h3>
+                <span id="storyMeta" class="section-meta">动态摘要</span>
+              </div>
+              <div id="storyLine" class="story-line"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="archive" class="panel archive-panel">
+          <div class="archive-head">
+            <div>
+              <p class="eyebrow">Chat Archive</p>
+              <h3>聊天档案</h3>
+              <p id="feedHint" class="section-subtitle">语义搜索、主题聚类与导出都保留在这里。</p>
+            </div>
+
+            <div class="archive-actions">
+              <button id="openSelectedBtn" class="primary small">批量打开原文</button>
+              <button id="exportCsvBtn" class="ghost small">导出 PDF / CSV</button>
+            </div>
+          </div>
+
+          <div class="search-row">
+            <label class="field">
+              <span class="label compact">搜索你的对话</span>
+              <input id="keywordInput" type="search" placeholder="搜索所有关于未来方向、关系、自我价值的记录" />
+            </label>
+
+            <label class="field">
+              <span class="label compact">来源</span>
+              <select id="platformFilter"></select>
+            </label>
+
+            <label class="field">
+              <span class="label compact">状态</span>
+              <select id="statusFilter"></select>
+            </label>
+
+            <label class="check-field">
+              <input id="remoteOnlyToggle" type="checkbox" />
+              <span>只看适合远程/独处处理的话题</span>
+            </label>
+          </div>
+
+          <div class="utility-row">
+            <div class="toggle-group">
+              <label class="label compact" for="favoriteOnlyToggle">只看核心主题</label>
+              <label class="switch">
+                <input id="favoriteOnlyToggle" type="checkbox" />
+                <span></span>
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button id="selectVisibleBtn" class="ghost small">全选当前筛选</button>
+              <button id="clearSelectionBtn" class="ghost small">清空勾选</button>
+            </div>
+          </div>
+
+          <div class="archive-grid">
+            <aside class="sidebar">
+              <div class="section-head">
+                <h4>主题聚类</h4>
+                <span id="companyCount" class="section-meta">0</span>
+              </div>
+              <div id="companyList" class="company-list"></div>
+            </aside>
+
+            <section class="feed-panel">
+              <div class="feed-topline">
+                <div>
+                  <h4 id="feedTitle">镜像记录</h4>
+                  <p class="section-subtitle">点击记录查看细节、状态和原始页面。</p>
+                </div>
+                <div class="feed-actions">
+                  <span id="jobCount" class="section-meta">0 条</span>
+                  <span id="selectedCount" class="count-pill secondary">已勾选 0 条</span>
+                </div>
+              </div>
+
+              <div id="emptyState" class="empty-state">
+                <h4>还没有镜像记录</h4>
+                <p>先导入一条聊天或页面内容，Light Mirror 就能开始帮你整理故事线与模式。</p>
+              </div>
+
+              <div id="jobList" class="job-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="reflection" class="reflection-grid">
+          <article class="panel reflection-panel">
+            <div class="section-head">
+              <h3>反思空间</h3>
+              <span id="reflectionTimerText" class="section-meta">10 分钟深度反思</span>
+            </div>
+
+            <div id="reflectionPrompts" class="prompt-stack"></div>
+
+            <label class="reflection-editor">
+              <span class="label compact">写给此刻的自己</span>
+              <textarea id="reflectionEditor" placeholder="今天你最想守护的感受是什么？"></textarea>
+            </label>
+
+            <div class="hero-actions">
+              <button id="startTimerBtn" class="primary small">开始 10 分钟</button>
+              <button id="mirrorRespondBtn" class="ghost small">一键让镜子回应</button>
+            </div>
+          </article>
+
+          <article id="growth" class="panel growth-panel">
+            <div class="section-head">
+              <h3>成长轨迹</h3>
+              <span id="growthMeta" class="section-meta">持续更新</span>
+            </div>
+            <div id="growthTimeline" class="growth-timeline"></div>
+          </article>
+        </section>
+
+        <section id="settings" class="settings-grid">
+          <article class="panel settings-card">
+            <h3>隐私中心</h3>
+            <p>数据保存在本地 `chrome.storage.local`，默认仅你可见。</p>
+          </article>
+
+          <article class="panel settings-card">
+            <h3>AI 设置</h3>
+            <p>当前界面已切换为温柔模式文案，后续可以继续接入更深度的镜像语气控制。</p>
+          </article>
+
+          <article class="panel settings-card">
+            <h3>导入入口</h3>
+            <label class="field">
+              <span class="label compact">粘贴链接</span>
+              <div class="import-row">
+                <input
+                  id="jobUrl"
+                  type="url"
+                  placeholder="https://... 任何你想存进镜像档案的公开页面"
+                />
+                <button id="importBtn" class="primary">导入链接</button>
+              </div>
+            </label>
+            <p class="micro-copy">
+              目前沿用扩展已有的页面抓取能力。兼容已有导入逻辑，后续可以继续拓展到聊天 API、本地文本和 PDF。
+            </p>
+          </article>
+        </section>
+
+        <p id="statusText" class="status-text"></p>
+      </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

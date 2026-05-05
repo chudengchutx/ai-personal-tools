@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI会员报价解析器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AI Membership Parser</p>
+          <h1>把复制来的充值文案，直接整理成可比价的月费清单</h1>
+          <p class="hero-text">
+            粘贴网页介绍、商家报价、聊天记录或表格文本，工具会尽量识别站点、产品、套餐、周期和价格，并统一折算成月价，方便你快速判断哪个更合适。
+          </p>
+        </div>
+
+        <div class="hero-card">
+          <span class="hero-card__label">当前支持重点识别</span>
+          <div class="hero-tags">
+            <span>ChatGPT</span>
+            <span>Claude</span>
+            <span>Grok</span>
+            <span>Gemini</span>
+          </div>
+          <p class="hero-card__hint">
+            不会自动访问网页，只解析你贴进来的文本内容，更适合先做本地筛选和比价。
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <article class="panel composer">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Step 1</p>
+              <h2>粘贴原始文本</h2>
+              <p class="section-copy">
+                建议保留原文里的网址、套餐名、价格和周期，比如“Claude Pro 138元 / 30天”。
+              </p>
+            </div>
+
+            <div class="action-row">
+              <button id="sampleBtn" class="ghost">填入示例</button>
+              <button id="clearBtn" class="ghost">清空</button>
+            </div>
+          </div>
+
+          <label class="editor-wrap" for="sourceInput">
+            <textarea
+              id="sourceInput"
+              spellcheck="false"
+              placeholder="示例：
+站点：https://cheap-ai.vip
+ChatGPT Plus 月付 145 元
+Claude Pro 30天 129 元
+Gemini Advanced 3个月 249 元
+
+商家：cloudhub.top
+Grok SuperGrok 年卡 1999 元
+ChatGPT Pro ￥1688 / 12个月"
+            ></textarea>
+          </label>
+
+          <div class="composer-footer">
+            <p id="statusText" class="status-text">
+              贴入文本后点击“开始解析”，结果会按月价从低到高整理。
+            </p>
+            <button id="parseBtn" class="primary">开始解析</button>
+          </div>
+        </article>
+
+        <article class="panel overview">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Step 2</p>
+              <h2>解析概览</h2>
+              <p class="section-copy">这里会展示总记录数、识别到的站点数，以及最便宜的月价。</p>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric-card">
+              <span class="metric-card__label">有效报价</span>
+              <strong id="offerCount">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-card__label">识别站点</span>
+              <strong id="siteCount">0</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-card__label">最低月价</span>
+              <strong id="lowestPrice">-</strong>
+            </div>
+          </div>
+
+          <div>
+            <div class="mini-head">
+              <h3>各平台最低价</h3>
+              <span class="mini-head__meta">按当前文本结果计算</span>
+            </div>
+            <div id="bestOfferStrip" class="best-strip"></div>
+          </div>
+
+          <div>
+            <div class="mini-head">
+              <h3>解析提醒</h3>
+              <span class="mini-head__meta">帮助你判断文本质量</span>
+            </div>
+            <ul id="noteList" class="note-list"></ul>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="section-head section-head--tight">
+          <div>
+            <p class="eyebrow">Step 3</p>
+            <h2>结果列表</h2>
+            <p class="section-copy">表格按月价排序。若原文周期不是一个月，会自动折算成月价。</p>
+          </div>
+
+          <div class="action-row">
+            <button id="downloadBtn" class="ghost" disabled>导出 CSV</button>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <h3>还没有可展示的结果</h3>
+          <p>先粘贴一段含网址、会员套餐和价格的文本，再开始解析。</p>
+        </div>
+
+        <div id="tableWrap" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>产品</th>
+                <th>套餐</th>
+                <th>站点</th>
+                <th>标价</th>
+                <th>周期</th>
+                <th>折合月价</th>
+                <th>原文片段</th>
+              </tr>
+            </thead>
+            <tbody id="resultBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
